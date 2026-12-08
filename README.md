@@ -26,6 +26,7 @@ A beginner-friendly, research-backed technical comparison of five major AI-assis
 - [6. What I Learned](#6-what-i-learned)
 - [7. Conclusion](#7-conclusion)
 - [8. Official Documentation](#8-official-documentation)
+- [Project Execution and Testing](#project-execution-and-testing)
 
 ---
 
@@ -323,4 +324,49 @@ While all five tools use advanced language models to assist programmers, they se
 - **Release Notes & Lifecycle:** [Gemini for Google Cloud Release Notes](https://cloud.google.com/gemini/docs/release-notes)
 - **Privacy Policies:** [Google Cloud Privacy Notice](https://cloud.google.com/terms/cloud-privacy-notice) | [Google Privacy Policy](https://policies.google.com/privacy)
 - **Replacement Platform (Google Antigravity):** [Google Antigravity](https://antigravity.google) | [Google Antigravity Docs](https://antigravity.google/docs)
+
+---
+
+## Project Execution and Testing
+
+The repository includes [student_grade_calculator.py](student_grade_calculator.py), a beginner-friendly Python program that collects a student's name and marks for three subjects, validates the inputs, calculates the total and average marks, and prints the final grade.
+
+### Environment
+- **Python Version:** Python 3.15.2
+
+### Execution Command
+Run the program from the repository root using:
+
+```bash
+py student_grade_calculator.py
+```
+
+### Sample Test Run
+Based on the recorded terminal test run:
+
+- **Execution Status:** Successfully executed without errors
+- **Inputs Entered:**
+  - Student Name: `divya`
+  - Subject 1 Marks: `90`
+  - Subject 2 Marks: `95`
+  - Subject 3 Marks: `93`
+- **Sample Output:**
+
+```text
+Enter your name: divya
+Enter marks for subject 1: 90
+Enter marks for subject 2: 95
+Enter marks for subject 3: 93
+
+Student Result
+Name: divya
+Total: 278
+Average: 92.67
+Grade: A
+```
+
+### Explanation of Test Result
+- The program accepted the student name (`divya`) and three valid subject marks (`90`, `95`, and `93`, each within `0` to `100`).
+- It summed the three marks to get a total of `278` and divided by `3` to calculate an average of `92.67` (rounded to two decimal places).
+- Because the average (`92.67`) is `90` or above, the grading condition assigned grade `A`, and the script completed cleanly with no runtime or input errors.
 
