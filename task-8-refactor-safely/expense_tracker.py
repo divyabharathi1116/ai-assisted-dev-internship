@@ -42,53 +42,37 @@ def add_expense(lst, d, a):
     return lst
 
 
-def calculate_total(lst):
-    s = 0.0
-    i = 0
-    while i < len(lst):
-        s = s + lst[i]["amount"]
-        i = i + 1
-    return s
+def calculate_total(expenses):
+    """Return the sum of all expense amounts."""
+    return sum(expense["amount"] for expense in expenses)
 
 
-def calculate_average(lst):
-    if len(lst) == 0:
+def calculate_average(expenses):
+    """Return the average expense amount, or 0.0 if the list is empty."""
+    if not expenses:
         return 0.0
-    # Messy: repeats the sum loop instead of calling calculate_total
-    s = 0.0
-    c = 0
-    for x in lst:
-        s = s + x["amount"]
-        c = c + 1
-    r = s / c
-    return r
+    return calculate_total(expenses) / len(expenses)
 
 
-def find_highest_expense(lst):
-    if len(lst) == 0:
+def find_highest_expense(expenses):
+    """Return the expense dictionary with the highest amount, or None if empty."""
+    if not expenses:
         return None
-    mx = lst[0]
-    i = 1
-    while i < len(lst):
-        if lst[i]["amount"] > mx["amount"]:
-            mx = lst[i]
-        i = i + 1
-    return mx
+    return max(expenses, key=lambda expense: expense["amount"])
 
 
-def display_expenses(lst):
-    if len(lst) == 0:
+def display_expenses(expenses):
+    """Print every recorded expense and the total summary."""
+    if not expenses:
         print("No expenses recorded yet.")
         return
+
     print("\n--- All Expenses ---")
-    idx = 1
-    s = 0.0
-    for x in lst:
-        print(str(idx) + ". " + x["description"] + " - $" + format(x["amount"], ".2f"))
-        s = s + x["amount"]
-        idx = idx + 1
-    # Messy: recalculates total again instead of reusing calculate_total
-    print("Total items: " + str(len(lst)) + ", Total amount: $" + format(s, ".2f"))
+    for index, expense in enumerate(expenses, start=1):
+        print(f"{index}. {expense['description']} - ${expense['amount']:.2f}")
+
+    total = calculate_total(expenses)
+    print(f"Total items: {len(expenses)}, Total amount: ${total:.2f}")
 
 
 def main():
