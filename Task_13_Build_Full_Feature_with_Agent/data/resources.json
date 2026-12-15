@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "title": "Python Loops and Functions Workbook",
+    "category": "Python",
+    "difficulty": "Beginner",
+    "description": "Step-by-step exercises covering for loops, while loops, and writing reusable Python functions with clear examples.",
+    "keywords": ["python", "loops", "functions", "basics", "exercises"]
+  },
+  {
+    "id": 2,
+    "title": "Unit Testing with Python unittest",
+    "category": "Python",
+    "difficulty": "Intermediate",
+    "description": "Learn how to write test cases using Python's built-in unittest module, assertions, and edge-case validation.",
+    "keywords": ["python", "unittest", "testing", "assertions", "tdd"]
+  },
+  {
+    "id": 3,
+    "title": "HTML and Semantic Layout Essentials",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "description": "Build accessible web pages using semantic HTML5 elements such as header, main, section, and form labels.",
+    "keywords": ["html", "semantic", "accessibility", "forms", "frontend"]
+  },
+  {
+    "id": 4,
+    "title": "Responsive CSS Grid and Flexbox Guide",
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "description": "Design mobile-friendly layouts using CSS Grid auto-fit columns, Flexbox alignment, and media queries.",
+    "keywords": ["css", "flexbox", "grid", "responsive", "layout"]
+  },
+  {
+    "id": 5,
+    "title": "JavaScript Array Methods in Practice",
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "description": "Master filter, map, reduce, and DOM event listeners through small interactive browser examples.",
+    "keywords": ["javascript", "arrays", "filter", "dom", "events"]
+  },
+  {
+    "id": 6,
+    "title": "SQLite Queries for Beginners",
+    "category": "SQL & Databases",
+    "difficulty": "Beginner",
+    "description": "Practice SELECT, WHERE, ORDER BY, and aggregate functions using a local SQLite database.",
+    "keywords": ["sql", "sqlite", "select", "where", "database"]
+  },
+  {
+    "id": 7,
+    "title": "Mastering SQL JOIN and GROUP BY",
+    "category": "SQL & Databases",
+    "difficulty": "Intermediate",
+    "description": "Combine related tables with INNER JOIN and summarize grouped rows using GROUP BY and HAVING.",
+    "keywords": ["sql", "join", "groupby", "having", "queries"]
+  },
+  {
+    "id": 8,
+    "title": "Git Branching and Pull Request Basics",
+    "category": "Git & Workflow",
+    "difficulty": "Beginner",
+    "description": "Learn how to create feature branches, write clear commit messages, and open clean pull requests.",
+    "keywords": ["git", "github", "branch", "commit", "pull request"]
+  },
+  {
+    "id": 9,
+    "title": "Algorithm Time Complexity Intro",
+    "category": "Computer Science",
+    "difficulty": "Advanced",
+    "description": "Compare O(n^2) nested loops against O(n) hash-set lookups with practical benchmarking examples.",
+    "keywords": ["algorithms", "performance", "big-o", "optimization", "sets"]
+  },
+  {
+    "id": 10,
+    "title": "Secure Coding Checklist for Students",
+    "category": "Computer Science",
+    "difficulty": "Advanced",
+    "description": "Avoid SQL injection, weak password storage, and missing input validation in beginner backend projects.",
+    "keywords": ["security", "sql injection", "hashing", "validation", "owasp"]
+  }
+]

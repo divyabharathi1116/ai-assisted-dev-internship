@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Resource Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Student Resource Finder</h1>
+      <p class="subtitle">Search and filter beginner-friendly study guides by title, keyword, category, or difficulty.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-panel" aria-label="Search and filter controls">
+      <div class="control-group search-group">
+        <label for="searchInput">Search Resources</label>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search by title or keyword (e.g., python, join, css)..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="control-group">
+        <label for="categoryFilter">Category</label>
+        <select id="categoryFilter">
+          <option value="all">All Categories</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="difficultyFilter">Difficulty</label>
+        <select id="difficultyFilter">
+          <option value="all">All Levels</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+      </div>
+
+      <div class="control-group button-group">
+        <button type="button" id="clearFiltersBtn" class="clear-btn">Clear Filters</button>
+      </div>
+    </section>
+
+    <div class="status-bar">
+      <p id="resultsCount" aria-live="polite">Loading resources...</p>
+    </div>
+
+    <section id="resourceGrid" class="resource-grid" aria-label="Learning resources"></section>
+
+    <section id="emptyState" class="empty-state hidden" aria-live="polite">
+      <h2>No matching resources found</h2>
+      <p>Try searching with a different keyword or click <strong>Clear Filters</strong> to view all resources.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

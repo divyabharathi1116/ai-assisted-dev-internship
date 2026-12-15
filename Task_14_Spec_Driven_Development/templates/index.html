@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Task Planner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="page-header">
+    <div class="container">
+      <h1>Student Task Planner</h1>
+      <p>Organize study tasks with priorities, due dates, and progress tracking.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    {% if error_message %}
+    <div class="alert-error" role="alert">
+      <strong>Error:</strong> {{ error_message }}
+    </div>
+    {% endif %}
+
+    <section class="card">
+      <h2>Add a New Task</h2>
+      <form action="{{ url_for('create_task') }}" method="post" class="task-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="title">Task Title *</label>
+            <input type="text" id="title" name="title" placeholder="e.g., Complete Python assignment" required />
+          </div>
+          <div class="form-group">
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+              {% for level in priorities %}
+              <option value="{{ level }}" {% if level == 'Medium' %}selected{% endif %}>{{ level }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="due_date">Due Date</label>
+            <input type="date" id="due_date" name="due_date" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description (Optional)</label>
+          <input type="text" id="description" name="description" placeholder="Add details or study notes..." />
+        </div>
+
+        <button type="submit" class="btn-primary">Add Task</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h2>Your Tasks ({{ tasks|length }})</h2>
+        <div class="filter-bar">
+          <span>Filter:</span>
+          <a href="{{ url_for('index', status='All') }}" class="filter-link {% if active_status == 'All' %}active{% endif %}">All</a>
+          {% for st in statuses %}
+          <a href="{{ url_for('index', status=st) }}" class="filter-link {% if active_status == st %}active{% endif %}">{{ st }}</a>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if tasks %}
+      <ul class="task-list">
+        {% for task in tasks %}
+        <li class="task-item">
+          <div class="task-info">
+            <div class="task-title-row">
+              <strong>{{ task.title }}</strong>
+              <span class="badge priority-{{ task.priority|lower }}">{{ task.priority }}</span>
+              <span class="badge status-badge">{{ task.status }}</span>
+            </div>
+            {% if task.description %}
+            <p class="task-desc">{{ task.description }}</p>
+            {% endif %}
+            <p class="task-meta">
+              Due: {{ task.due_date if task.due_date else 'No due date' }} | Created: {{ task.created_at }}
+            </p>
+          </div>
+
+          <div class="task-actions">
+            <form action="{{ url_for('change_status', task_id=task.id) }}" method="post" class="inline-form">
+              <select name="status" aria-label="Task status">
+                {% for st in statuses %}
+                <option value="{{ st }}" {% if task.status == st %}selected{% endif %}>{{ st }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="btn-secondary">Update</button>
+            </form>
+
+            <form action="{{ url_for('remove_task', task_id=task.id) }}" method="post" class="inline-form">
+              <button type="submit" class="btn-danger">Delete</button>
+            </form>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="empty-msg">No tasks found for this view. Add a study task above to get started!</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

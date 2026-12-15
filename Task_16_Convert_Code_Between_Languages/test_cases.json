@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Normal marks",
+    "marks": [80, 90, 100],
+    "expectError": false,
+    "expected": { "total": 270, "average": 90, "grade": "A" }
+  },
+  {
+    "name": "Full marks",
+    "marks": [100, 100, 100],
+    "expectError": false,
+    "expected": { "total": 300, "average": 100, "grade": "A" }
+  },
+  {
+    "name": "Zero marks",
+    "marks": [0, 0, 0],
+    "expectError": false,
+    "expected": { "total": 0, "average": 0, "grade": "Fail" }
+  },
+  {
+    "name": "Decimal marks",
+    "marks": [80.5, 90.5, 85],
+    "expectError": false,
+    "expected": { "total": 256, "average": 85.33, "grade": "B" }
+  },
+  {
+    "name": "Repeating decimal marks",
+    "marks": [90, 95, 93],
+    "expectError": false,
+    "expected": { "total": 278, "average": 92.67, "grade": "A" }
+  },
+  {
+    "name": "Invalid negative mark",
+    "marks": [80, -5, 90],
+    "expectError": true
+  },
+  {
+    "name": "Mark greater than 100",
+    "marks": [80, 105, 90],
+    "expectError": true
+  },
+  {
+    "name": "Empty marks list",
+    "marks": [],
+    "expectError": true
+  },
+  {
+    "name": "Empty string mark",
+    "marks": ["", 90],
+    "expectError": true
+  },
+  {
+    "name": "Non-numeric input",
+    "marks": ["abc", 90],
+    "expectError": true
+  }
+]
