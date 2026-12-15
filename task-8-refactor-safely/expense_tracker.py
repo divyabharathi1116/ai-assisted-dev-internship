@@ -1,45 +1,39 @@
-# Original messy expense tracker (before refactoring)
+"""Simple Expense Tracker - Clean, refactored version."""
+
+import math
 
 
-def validate_expense(d, a):
-    if not isinstance(d, str):
-        raise ValueError("Invalid description")
-    d2 = d.strip()
-    if d2 == "":
-        raise ValueError("Empty description")
-    if isinstance(a, bool):
-        raise ValueError("Invalid amount")
+def validate_expense(description, amount):
+    """Validate an expense description and positive numeric amount."""
+    if not isinstance(description, str):
+        raise ValueError("Invalid description.")
+
+    cleaned_description = description.strip()
+    if not cleaned_description:
+        raise ValueError("Description cannot be empty.")
+
+    if isinstance(amount, bool):
+        raise ValueError("Amount must be a number.")
+
     try:
-        v = float(a)
-    except (TypeError, ValueError):
-        raise ValueError("Amount must be a number")
-    if v != v or v == float("inf") or v == float("-inf"):
-        raise ValueError("Invalid number")
-    if v <= 0:
-        raise ValueError("Expense must be greater than zero")
-    return d2, v
+        numeric_amount = float(amount)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("Invalid input. Please enter a numeric amount.") from exc
+
+    if not math.isfinite(numeric_amount):
+        raise ValueError("Amount must be a finite number.")
+
+    if numeric_amount <= 0:
+        raise ValueError("Expense must be greater than zero.")
+
+    return cleaned_description, numeric_amount
 
 
-def add_expense(lst, d, a):
-    # Messy: duplicates validation logic instead of reusing validate_expense
-    if not isinstance(d, str):
-        raise ValueError("Invalid description")
-    t = d.strip()
-    if t == "":
-        raise ValueError("Empty description")
-    if isinstance(a, bool):
-        raise ValueError("Invalid amount")
-    try:
-        x = float(a)
-    except (TypeError, ValueError):
-        raise ValueError("Amount must be a number")
-    if x != x or x == float("inf") or x == float("-inf"):
-        raise ValueError("Invalid number")
-    if x <= 0:
-        raise ValueError("Expense must be greater than zero")
-    item = {"description": t, "amount": x}
-    lst.append(item)
-    return lst
+def add_expense(expenses, description, amount):
+    """Validate and append an expense entry to the expenses list."""
+    cleaned_description, numeric_amount = validate_expense(description, amount)
+    expenses.append({"description": cleaned_description, "amount": numeric_amount})
+    return expenses
 
 
 def calculate_total(expenses):
@@ -75,60 +69,55 @@ def display_expenses(expenses):
     print(f"Total items: {len(expenses)}, Total amount: ${total:.2f}")
 
 
+def print_menu():
+    """Display the main expense tracker menu."""
+    print("\n=== Expense Tracker Menu ===")
+    print("1. Add an expense")
+    print("2. Display all expenses")
+    print("3. Calculate total expenses")
+    print("4. Calculate average expenses")
+    print("5. Find highest expense")
+    print("6. Exit")
+
+
 def main():
-    lst = []
-    run = True
-    while run:
-        print("\n=== Expense Tracker Menu ===")
-        print("1. Add an expense")
-        print("2. Display all expenses")
-        print("3. Calculate total expenses")
-        print("4. Calculate average expenses")
-        print("5. Find highest expense")
-        print("6. Exit")
-        ch = input("Choose an option (1-6): ").strip()
-        if ch == "1":
-            d = input("Enter expense description: ").strip()
-            if d == "":
-                print("Error: Description cannot be empty.")
-                continue
-            raw = input("Enter expense amount: ").strip()
+    """Run the interactive expense tracker application."""
+    expenses = []
+
+    while True:
+        print_menu()
+        choice = input("Choose an option (1-6): ").strip()
+
+        if choice == "1":
+            description = input("Enter expense description: ")
+            raw_amount = input("Enter expense amount: ")
             try:
-                v = float(raw)
-                if v <= 0:
-                    print("Error: Expense must be greater than zero.")
-                    continue
-            except ValueError:
-                print("Error: Invalid input. Please enter a numeric amount.")
-                continue
-            try:
-                add_expense(lst, d, v)
-                print("Added: " + d + " ($" + format(v, ".2f") + ")")
+                add_expense(expenses, description, raw_amount)
+                added = expenses[-1]
+                print(f"Added: {added['description']} (${added['amount']:.2f})")
             except ValueError as err:
-                print("Error: " + str(err))
-        elif ch == "2":
-            display_expenses(lst)
-        elif ch == "3":
-            if len(lst) == 0:
+                print(f"Error: {err}")
+        elif choice == "2":
+            display_expenses(expenses)
+        elif choice == "3":
+            if not expenses:
                 print("No expenses recorded yet.")
             else:
-                t = calculate_total(lst)
-                print("Total Expenses: $" + format(t, ".2f"))
-        elif ch == "4":
-            if len(lst) == 0:
+                print(f"Total Expenses: ${calculate_total(expenses):.2f}")
+        elif choice == "4":
+            if not expenses:
                 print("No expenses recorded yet.")
             else:
-                av = calculate_average(lst)
-                print("Average Expense: $" + format(av, ".2f"))
-        elif ch == "5":
-            if len(lst) == 0:
+                print(f"Average Expense: ${calculate_average(expenses):.2f}")
+        elif choice == "5":
+            highest = find_highest_expense(expenses)
+            if highest is None:
                 print("No expenses recorded yet.")
             else:
-                mx = find_highest_expense(lst)
-                print("Highest Expense: " + mx["description"] + " ($" + format(mx["amount"], ".2f") + ")")
-        elif ch == "6":
+                print(f"Highest Expense: {highest['description']} (${highest['amount']:.2f})")
+        elif choice == "6":
             print("Goodbye!")
-            run = False
+            break
         else:
             print("Invalid option. Please choose 1 to 6.")
 
