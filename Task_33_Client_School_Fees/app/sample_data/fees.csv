@@ -1,0 +1,5 @@
+admission_no,student_name,class_section,guardian_contact_masked,term_label,amount_due_inr,due_date,status
+ADM-1001,Aarav Kumar,Class 6-A,9876543210,Term 2,4500.00,2026-12-10,OVERDUE
+ADM-1002,Diya Nair,Class 8-B,9123456789,Term 2,5200.00,2026-12-20,UNPAID
+ADM-1003,Rohan Verma,Class 5-C,9988776655,Term 2,4200.00,2026-12-05,PAID
+ADM-1004,Sneha Iyer,Class 10-A,9012345678,Term 2,6500.00,2026-12-12,OVERDUE

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>Weekly Casting Pattern &amp; Outlet Cluster Report</h1>
+  <div class="card-grid">
+    <div class="metric"><span>Total Logged Claims</span><strong>{{ summary.total_claims }}</strong></div>
+    <div class="metric"><span>Total Logged Claim Cost</span><strong>Rs. {{ "%.2f"|format(summary.total_cost_inr) }}</strong></div>
+    <div class="metric"><span>Outlet Flange Claims</span><strong>{{ summary.outlet_flange_claims }}</strong></div>
+    <div class="metric"><span>Outlet 8-10 Month Cluster</span><strong>{{ summary.outlet_8_10_month_cluster }}</strong></div>
+  </div>
+
+  <h2>Breakdown by Pattern / Fixture Code</h2>
+  {% if summary.pattern_breakdown %}
+  <table>
+    <thead><tr><th>Pattern Code</th><th>Claim Count</th><th>Logged Cost (INR)</th></tr></thead>
+    <tbody>
+      {% for row in summary.pattern_breakdown %}
+      <tr>
+        <td>{{ row.pattern_code }}</td>
+        <td>{{ row.claim_count }}</td>
+        <td>Rs. {{ "%.2f"|format(row.cost_inr) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No claims logged yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

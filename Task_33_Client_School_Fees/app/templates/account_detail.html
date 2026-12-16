@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+{% if account %}
+<section class="panel">
+  <h1>{{ account.student_name }} ({{ account.admission_no }})</h1>
+  <p>{{ account.class_section }} | {{ account.term_label }} | Due {{ account.due_date }} | Amount: <strong>Rs. {{ "%.2f"|format(account.amount_due_inr) }}</strong> | Status: <span class="tag tag-{{ account.status }}">{{ account.status }}</span></p>
+  <p class="muted">Masked Guardian Contact: {{ account.guardian_contact_masked }}</p>
+</section>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>Mock UPI Link &amp; Simulated Payment</h2>
+    <p class="muted">Demo preview only — does not charge a real bank account.</p>
+    <p><strong>Mock UPI URI:</strong></p>
+    <code class="uri-box">{{ upi_link }}</code>
+
+    {% if account.status != 'PAID' %}
+    <form method="POST" action="{{ url_for('pay_simulated', account_id=account.id) }}" class="stack-form" style="margin-top: 14px;">
+      <label for="payment_mode">Select Payment Simulation Mode</label>
+      <select id="payment_mode" name="payment_mode">
+        <option value="SIMULATED_UPI">Simulated UPI</option>
+        <option value="OFFICE_COUNTER">School Counter (Cash / Card)</option>
+      </select>
+      <button type="submit" class="btn">Confirm Payment &amp; Issue Same-Day Receipt</button>
+    </form>
+    {% endif %}
+
+    {% if receipt %}
+    <div class="ok" style="margin-top: 14px;">
+      <strong>Simulated Instant Receipt Issued</strong><br>
+      Receipt No: <code>{{ receipt.receipt_no }}</code><br>
+      Mode: {{ receipt.payment_mode }} | Ref: {{ receipt.simulated_upi_ref }}<br>
+      Issued At: {{ receipt.issued_at }}
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>Parent Notices (Smartphone &amp; Basic Phone)</h2>
+    <p><strong>Basic-Phone SMS Text:</strong></p>
+    <pre class="preview-box">{{ notices.sms_text }}</pre>
+    <p><strong>Printable Paper Notice Slip:</strong></p>
+    <pre class="preview-box">{{ notices.printable_slip }}</pre>
+    <form method="POST" action="{{ url_for('save_notice', account_id=account.id) }}">
+      <button type="submit" class="btn">Log Notice Preview in History</button>
+    </form>
+  </section>
+</div>
+{% else %}
+<section class="panel">
+  <h1>Account Not Found</h1>
+  <a class="btn" href="{{ url_for('dashboard') }}">Return to Dashboard</a>
+</section>
+{% endif %}
+{% endblock %}

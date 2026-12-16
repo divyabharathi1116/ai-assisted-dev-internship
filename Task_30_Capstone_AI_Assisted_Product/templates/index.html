@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Home - Student Career Roadmap Advisor{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Explore Your Career Roadmap After Class 12</h1>
+  <p>Enter your Class 12 stream, percentage, interest area, and education budget to generate a clear, rule-based step-by-step study and career plan.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ url_for('advisor') }}">Generate My Roadmap</a>
+    <a class="btn btn-secondary" href="{{ url_for('resources') }}">Browse Free Resources</a>
+  </div>
+</section>
+
+<section class="card-grid">
+  <article class="card">
+    <h2>1. Select Stream &amp; Interests</h2>
+    <p>Supports Science (PCM/PCB), Commerce, Arts/Humanities, and Vocational/Diploma paths.</p>
+  </article>
+  <article class="card">
+    <h2>2. Rule-Based Recommendations</h2>
+    <p>Get structured degree options, entrance exams, target skills, and 3-stage timelines without paid API keys.</p>
+  </article>
+  <article class="card">
+    <h2>3. Save &amp; Review Anytime</h2>
+    <p>Every generated plan is stored in SQLite so students can revisit and check off skills.</p>
+  </article>
+</section>
+
+<section class="panel">
+  <h2>Recent Saved Roadmaps</h2>
+  {% if recent_roadmaps %}
+    <ul class="saved-list">
+      {% for item in recent_roadmaps %}
+      <li>
+        <div>
+          <strong>{{ item.student_name }}</strong> &mdash; {{ item.pathway_title }}
+          <div class="meta">{{ item.stream }} | {{ item.interest }} | {{ item.percentage }}%</div>
+        </div>
+        <a class="btn btn-small" href="{{ url_for('view_roadmap', roadmap_id=item.id) }}">View Plan</a>
+      </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty-state">No saved roadmaps yet. Click <strong>Generate My Roadmap</strong> to create the first student plan.</p>
+  {% endif %}
+</section>
+{% endblock %}

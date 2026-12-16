@@ -1,0 +1,6 @@
+store_code,medicine_name,batch_number,expiry_date,quantity,unit_cost_inr,cold_chain_required
+ST-01,AmoxyPlus 500mg,B-101,2026-12-28,45,32.00,0
+ST-02,GlucoVax Insulin Pen,GV-209,2027-01-12,18,450.00,1
+ST-03,Respira Cough Syrup,RC-088,2027-02-05,60,95.00,0
+ST-04,CardioNorm 10mg,CN-512,2027-06-30,120,18.50,0
+ST-05,OptiCool Eye Drops,OC-304,2026-12-10,12,140.00,1

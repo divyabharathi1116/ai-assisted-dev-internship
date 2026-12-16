@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>Batch Expiry &amp; Cold-Chain Dashboard</h1>
+  <form method="GET" action="{{ url_for('dashboard') }}" class="inline-form">
+    <label for="store">Filter by Store:</label>
+    <select id="store" name="store">
+      <option value="">All 5 Stores</option>
+      {% for s in stores %}
+      <option value="{{ s.store_code }}" {% if store_filter == s.store_code %}selected{% endif %}>{{ s.store_code }} - {{ s.store_name }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn">Apply</button>
+  </form>
+
+  {% if items %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Store</th>
+          <th>Medicine</th>
+          <th>Batch</th>
+          <th>Expiry Date</th>
+          <th>Days Left</th>
+          <th>Qty</th>
+          <th>Value (INR)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>{{ item.store_code }}</td>
+          <td>{{ item.medicine_name }}{% if item.cold_chain_required %} (2-8 C){% endif %}</td>
+          <td>{{ item.batch_number }}</td>
+          <td>{{ item.expiry_date }}</td>
+          <td>{{ item.days_left }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>Rs. {{ "%.2f"|format(item.stock_value_inr) }}</td>
+          <td><span class="tag tag-{{ item.status }}">{{ item.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>No batches loaded yet. Use <a href="{{ url_for('import_page') }}">Import CSV</a> with <code>sample_data/batches.csv</code>.</p>
+  {% endif %}
+</section>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>Simulated Cold-Chain Fridge Log (2–8 °C)</h2>
+    {% if temp_feedback %}<p class="ok">{{ temp_feedback }}</p>{% endif %}
+    {% if temp_error %}<p class="err">{{ temp_error }}</p>{% endif %}
+    <form method="POST" action="{{ url_for('dashboard') }}" class="stack-form">
+      <label for="temp_store">Store</label>
+      <select id="temp_store" name="store_code">
+        {% for s in stores %}
+        <option value="{{ s.store_code }}">{{ s.store_code }} ({{ s.store_name }})</option>
+        {% endfor %}
+      </select>
+      <label for="temperature_c">Simulated Reading (°C)</label>
+      <input id="temperature_c" name="temperature_c" type="number" step="0.1" placeholder="e.g. 4.8 or 9.6" required>
+      <button type="submit" class="btn">Log Simulated Reading</button>
+    </form>
+
+    {% if temp_logs %}
+    <ul class="log-list">
+      {% for log in temp_logs %}
+      <li><strong>{{ log.store_code }}</strong>: {{ log.temperature_c }} °C &mdash; <span>{{ log.status }}</span></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>Mock WhatsApp Expiry Alert Preview</h2>
+    <p class="muted">Simulated message text only (does not call external WhatsApp APIs).</p>
+    <pre class="preview-box">{{ whatsapp_preview }}</pre>
+  </section>
+</div>
+{% endblock %}

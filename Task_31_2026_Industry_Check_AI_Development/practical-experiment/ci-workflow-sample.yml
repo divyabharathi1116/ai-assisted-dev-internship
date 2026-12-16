@@ -1,0 +1,26 @@
+# Reference CI workflow for GitHub Actions (sample for Task 31 study).
+# Place inside .github/workflows/ in a practice repository to run automatically on push/PR.
+
+name: Practical Experiment CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  node-contract-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run built-in Node test suite
+        working-directory: Task_31_2026_Industry_Check_AI_Development/practical-experiment
+        run: node --test

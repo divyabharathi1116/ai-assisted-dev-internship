@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+{% if drive %}
+<section class="panel">
+  <h1>{{ drive.company_name }} &mdash; {{ drive.role_title }}</h1>
+  <p>Rule Criteria: <strong>STAFF VERIFIED</strong> | Departments: <strong>{{ drive.allowed_departments }}</strong> | Min CGPA: <strong>{{ drive.min_cgpa }}</strong> | Max Backlogs: <strong>{{ drive.max_backlogs }}</strong></p>
+  <a class="btn" href="{{ url_for('export_drive_csv', drive_id=drive.id) }}">Export Verified Shortlist CSV</a>
+</section>
+
+<section class="panel">
+  <h2>Verified Eligible Shortlist ({{ shortlist.eligible|length }})</h2>
+  {% if shortlist.eligible %}
+  <table>
+    <thead>
+      <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Dept</th>
+        <th>CGPA</th>
+        <th>Reason</th>
+        <th>Attendance</th>
+        <th>Mark Attendance</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in shortlist.eligible %}
+      <tr>
+        <td>{{ s.roll_no }}</td>
+        <td>{{ s.student_name }}</td>
+        <td>{{ s.department }}</td>
+        <td>{{ "%.2f"|format(s.cgpa) }}</td>
+        <td>{{ s.explanation }}</td>
+        <td>{{ s.attendance_status }}</td>
+        <td>
+          <form method="POST" class="inline-form">
+            <input type="hidden" name="student_id" value="{{ s.id }}">
+            <select name="attendance_status">
+              <option value="REGISTERED">REGISTERED</option>
+              <option value="ATTENDED">ATTENDED</option>
+              <option value="ABSENT">ABSENT</option>
+            </select>
+            <button type="submit" class="btn btn-small">Save</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No verified students meet all drive criteria yet.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>Excluded Students &amp; Explainable Reasons ({{ shortlist.excluded|length }})</h2>
+  {% if shortlist.excluded %}
+  <table>
+    <thead>
+      <tr><th>Roll No</th><th>Name</th><th>Dept</th><th>CGPA</th><th>Explanation</th></tr>
+    </thead>
+    <tbody>
+      {% for s in shortlist.excluded %}
+      <tr>
+        <td>{{ s.roll_no }}</td>
+        <td>{{ s.student_name }}</td>
+        <td>{{ s.department }}</td>
+        <td>{{ "%.2f"|format(s.cgpa) }}</td>
+        <td>{{ s.explanation }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</section>
+{% else %}
+<section class="panel"><h1>Drive Not Found</h1></section>
+{% endif %}
+{% endblock %}

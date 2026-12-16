@@ -1,0 +1,5 @@
+roll_no,student_name,department,cgpa,active_backlogs,skills,resume_link
+23CS101,Nikhil Raj,CSE,8.45,0,"Python, SQL, Flask",https://example.edu/resumes/23cs101
+23CS102,Priya Sharma,CSE,7.10,0,"HTML, CSS, JavaScript",https://example.edu/resumes/23cs102
+23EC204,Kiran Das,ECE,8.10,1,"Embedded C, Python",https://example.edu/resumes/23ec204
+23IT309,Harini S,IT,8.80,0,"Java, SQL, Git",https://example.edu/resumes/23it309

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Resources - Student Career Roadmap Advisor{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h1>Verified Learning &amp; Scholarship Resources</h1>
+  <p class="subtitle">Filter trusted, free or government-supported portals to begin preparing after Class 12.</p>
+
+  <div class="filter-bar">
+    <label for="resource-filter">Filter by category:</label>
+    <select id="resource-filter">
+      <option value="All">All Categories</option>
+      <option value="Academic">Academic</option>
+      <option value="Career Guidance">Career Guidance</option>
+      <option value="Technology">Technology</option>
+      <option value="Scholarships">Scholarships</option>
+    </select>
+  </div>
+
+  <div id="resource-list" class="card-grid">
+    {% for item in resources %}
+    <article class="card resource-card" data-category="{{ item.category }}">
+      <span class="badge">{{ item.category }}</span>
+      <h2>{{ item.title }}</h2>
+      <p>{{ item.description }}</p>
+      <a class="btn btn-small" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Visit Official Portal</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

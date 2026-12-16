@@ -93,3 +93,15 @@ Add a screenshot of the program running as `output.png` in this project folder. 
 - How to repeat code using `while` loops.
 - How to count attempts.
 - How to let a user play again.
+
+## AI-Assisted Development Internship – Tasks 27–35
+
+- [Task 27 – Contribute to Open Source with AI](Task_27_Contribute_to_Open_Source_with_AI/README.md)
+- [Task 28 – AI Agent for Repetitive Dev Work](Task_28_AI_Agent_for_Repetitive_Dev_Work/README.md)
+- [Task 29 – Debugging a Production-Like Incident](Task_29_Debugging_Production_Like_Incident/README.md)
+- [Task 30 – Capstone: Student Career Roadmap Advisor](Task_30_Capstone_AI_Assisted_Product/README.md)
+- [Task 31 – 2026 Industry Check: AI Development](Task_31_2026_Industry_Check_AI_Development/README.md)
+- [Task 32 – Client Case Study: Pharmacy Expiry Tracker](Task_32_Client_Pharmacy_Expiry/README.md)
+- [Task 33 – Client Case Study: School Fee Collection](Task_33_Client_School_Fees/README.md)
+- [Task 34 – Client Case Study: College Placement Portal](Task_34_Client_College_Placement/README.md)
+- [Task 35 – Client Case Study: Pump Casting Failure Tracker](Task_35_Client_Casting_Failure/README.md)

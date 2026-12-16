@@ -1,0 +1,4 @@
+heat_number,pump_model,pattern_code,pouring_date,supplier_grade,claim_code,defect_zone,months_in_field,claim_cost_inr,notes
+HT-2026-11,AgriFlow 5HP,PAT-OUT-A1,2026-01-18,FG200 Grey Iron,CLM-401,Outlet Flange,8.5,12500.00,Hairline crack near outlet flange boss after monsoon season
+HT-2026-14,AgriFlow 5HP,PAT-OUT-A1,2026-02-02,FG200 Grey Iron,CLM-402,Outlet Flange,9.2,12500.00,Leakage observed near outlet rib fillet
+HT-2026-19,AgriFlow 7.5HP,PAT-OUT-B2,2026-03-10,FG220 Grey Iron,CLM-403,Mounting Foot,5.0,8500.00,Bolt lug vibration fracture

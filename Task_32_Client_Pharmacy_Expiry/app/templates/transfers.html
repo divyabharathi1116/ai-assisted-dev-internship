@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>Inter-Store Near-Expiry Stock Transfers</h1>
+  {% if feedback %}<p class="ok">{{ feedback }}</p>{% endif %}
+  {% if error %}<p class="err">{{ error }}</p>{% endif %}
+
+  <form method="POST" class="stack-form">
+    <label for="batch_id">Select Batch to Rebalance</label>
+    <select id="batch_id" name="batch_id" required>
+      {% for b in batches %}
+      <option value="{{ b.id }}">[{{ b.store_code }}] {{ b.medicine_name }} ({{ b.batch_number }}) - Qty {{ b.quantity }} - Exp {{ b.expiry_date }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="to_store_code">Destination Store</label>
+    <select id="to_store_code" name="to_store_code" required>
+      {% for s in stores %}
+      <option value="{{ s.store_code }}">{{ s.store_code }} - {{ s.store_name }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="quantity">Quantity to Transfer</label>
+    <input id="quantity" type="number" name="quantity" min="1" required>
+
+    <label for="reason">Transfer Reason</label>
+    <input id="reason" type="text" name="reason" placeholder="Higher daily prescription volume at destination">
+
+    <button type="submit" class="btn">Transfer Stock</button>
+  </form>
+
+  <h2>Recent Transfer History</h2>
+  {% if transfers %}
+  <table>
+    <thead>
+      <tr>
+        <th>From</th>
+        <th>To</th>
+        <th>Medicine</th>
+        <th>Batch</th>
+        <th>Qty</th>
+        <th>Reason</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in transfers %}
+      <tr>
+        <td>{{ t.from_store }}</td>
+        <td>{{ t.to_store }}</td>
+        <td>{{ t.medicine_name }}</td>
+        <td>{{ t.batch_number }}</td>
+        <td>{{ t.quantity }}</td>
+        <td>{{ t.reason }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No stock transfers recorded yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

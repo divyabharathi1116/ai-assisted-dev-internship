@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}College Placement Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-row">
+      <a class="brand" href="{{ url_for('dashboard') }}">Campus Placement &amp; Shortlisting Portal</a>
+      <nav class="nav">
+        <a href="{{ url_for('dashboard') }}">Students</a>
+        <a href="{{ url_for('drives_page') }}">Placement Drives</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

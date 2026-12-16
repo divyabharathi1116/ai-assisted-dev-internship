@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>Weekly Expiry &amp; Cold-Chain Summary Report</h1>
+  <div class="card-grid">
+    <div class="metric-card"><span>Total Tracked Batches</span><strong>{{ summary.total_batches }}</strong></div>
+    <div class="metric-card"><span>Expired Value (INR)</span><strong>Rs. {{ "%.2f"|format(summary.expired_value_inr) }}</strong></div>
+    <div class="metric-card"><span>0-30 Days Critical (INR)</span><strong>Rs. {{ "%.2f"|format(summary.critical_30_value_inr) }}</strong></div>
+    <div class="metric-card"><span>31-60 Days Warning (INR)</span><strong>Rs. {{ "%.2f"|format(summary.warning_60_value_inr) }}</strong></div>
+    <div class="metric-card"><span>Cold-Chain Alerts</span><strong>{{ summary.cold_chain_alerts }}</strong></div>
+    <div class="metric-card"><span>Units Rebalanced</span><strong>{{ summary.transferred_units }} ({{ summary.transfer_count }} transfers)</strong></div>
+  </div>
+</section>
+{% endblock %}

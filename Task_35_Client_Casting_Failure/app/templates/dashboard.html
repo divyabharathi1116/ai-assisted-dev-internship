@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>Warranty Claims &amp; Foundry Heat Traceability</h1>
+  <p class="muted">Engineering record-keeping tool for Coimbatore pump castings. Does not substitute physical metallurgical testing or structural pressure certification.</p>
+  {% if feedback %}<p class="ok">{{ feedback }}</p>{% endif %}
+  {% if error %}<p class="err">{{ error }}</p>{% endif %}
+
+  <form method="GET" action="{{ url_for('dashboard') }}" class="inline-form">
+    <label for="zone">Defect Zone:</label>
+    <select id="zone" name="zone">
+      <option value="ALL">All Zones</option>
+      {% for z in zones %}<option value="{{ z }}" {% if zone_filter == z %}selected{% endif %}>{{ z }}</option>{% endfor %}
+    </select>
+    <label for="status">Status:</label>
+    <select id="status" name="status">
+      <option value="ALL">All Statuses</option>
+      {% for st in statuses %}<option value="{{ st }}" {% if status_filter == st %}selected{% endif %}>{{ st }}</option>{% endfor %}
+    </select>
+    <button type="submit" class="btn">Filter</button>
+  </form>
+
+  {% if claims %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Claim</th>
+          <th>Heat / Pattern</th>
+          <th>Zone</th>
+          <th>Months in Field</th>
+          <th>Cost (INR)</th>
+          <th>Image</th>
+          <th>QA Status</th>
+          <th>Update Investigation</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in claims %}
+        <tr>
+          <td><strong>{{ c.claim_code }}</strong></td>
+          <td>{{ c.heat_number }} ({{ c.pattern_code }})</td>
+          <td>{{ c.defect_zone }}</td>
+          <td>{{ c.months_in_field }}</td>
+          <td>Rs. {{ "%.2f"|format(c.claim_cost_inr) }}</td>
+          <td>{{ "Uploaded" if c.image_filename else "None" }}</td>
+          <td>{{ c.inspection_status }}<br><small>{{ c.suspected_factor }}</small></td>
+          <td>
+            <form method="POST" class="inline-form">
+              <input type="hidden" name="action" value="update_claim">
+              <input type="hidden" name="claim_id" value="{{ c.id }}">
+              <select name="inspection_status">
+                {% for st in statuses %}
+                <option value="{{ st }}" {% if c.inspection_status == st %}selected{% endif %}>{{ st }}</option>
+                {% endfor %}
+              </select>
+              <input name="suspected_factor" value="{{ c.suspected_factor }}" placeholder="Root cause note">
+              <button type="submit" class="btn btn-small">Save</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>No warranty claims logged yet. Register a foundry heat/batch first, then log a claim below.</p>
+  {% endif %}
+</section>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>1. Register Foundry Heat / Batch</h2>
+    <form method="POST" class="stack-form">
+      <input type="hidden" name="action" value="add_batch">
+      <label for="heat_number">Heat Number</label>
+      <input id="heat_number" name="heat_number" required placeholder="HT-2026-11">
+      <label for="pump_model">Pump Model</label>
+      <input id="pump_model" name="pump_model" required placeholder="AgriFlow 5HP">
+      <label for="pattern_code">Pattern / Fixture Code</label>
+      <input id="pattern_code" name="pattern_code" required placeholder="PAT-OUT-A1">
+      <label for="pouring_date">Pouring Date</label>
+      <input id="pouring_date" name="pouring_date" type="date" value="2026-01-18" required>
+      <label for="supplier_grade">Iron Grade</label>
+      <input id="supplier_grade" name="supplier_grade" value="FG200 Grey Iron">
+      <button type="submit" class="btn">Register Heat Batch</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>2. Log Field Warranty Claim</h2>
+    <form method="POST" enctype="multipart/form-data" class="stack-form">
+      <input type="hidden" name="action" value="add_claim">
+      <label for="claim_code">Claim Code</label>
+      <input id="claim_code" name="claim_code" required placeholder="CLM-401">
+      <label for="batch_id">Heat / Pattern Batch</label>
+      <select id="batch_id" name="batch_id" required>
+        {% for b in batches %}
+        <option value="{{ b.id }}">{{ b.heat_number }} - {{ b.pattern_code }} ({{ b.pump_model }})</option>
+        {% endfor %}
+      </select>
+      <label for="defect_zone">Defect Zone</label>
+      <select id="defect_zone" name="defect_zone">
+        {% for z in zones %}<option value="{{ z }}">{{ z }}</option>{% endfor %}
+      </select>
+      <label for="months_in_field">Months in Field Before Failure</label>
+      <input id="months_in_field" name="months_in_field" type="number" step="0.1" min="0" value="8.5" required>
+      <label for="claim_cost_inr">Replacement Cost (INR)</label>
+      <input id="claim_cost_inr" name="claim_cost_inr" type="number" step="0.01" min="0" value="12500" required>
+      <label for="claim_image">Optional Crack Photo (PNG/JPG only, &lt;= 2 MB)</label>
+      <input id="claim_image" name="claim_image" type="file" accept=".png,.jpg,.jpeg">
+      <label for="notes">Inspection Notes</label>
+      <input id="notes" name="notes" placeholder="Hairline crack near outlet flange boss">
+      <button type="submit" class="btn">Log Warranty Claim</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

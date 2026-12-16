@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+{% if student %}
+<section class="panel">
+  <h1>{{ student.student_name }} ({{ student.roll_no }})</h1>
+  <p>{{ student.department }} | CGPA: <strong>{{ "%.2f"|format(student.cgpa) }}</strong> | Backlogs: <strong>{{ student.active_backlogs }}</strong> | Verification: <span class="tag tag-{{ student.verification_status }}">{{ student.verification_status }}</span></p>
+  {% if feedback %}<p class="ok">{{ feedback }}</p>{% endif %}
+  {% if error %}<p class="err">{{ error }}</p>{% endif %}
+</section>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>Student Self-Service Profile (Skills &amp; Resume Only)</h2>
+    <p class="muted">Students can update skills and resume URLs, but cannot edit CGPA verification status.</p>
+    <form method="POST" class="stack-form">
+      <input type="hidden" name="mode" value="student_self_edit">
+      <label for="skills">Skills</label>
+      <input id="skills" name="skills" value="{{ student.skills }}">
+      <label for="resume_link">Resume URL</label>
+      <input id="resume_link" name="resume_link" value="{{ student.resume_link }}">
+      <button type="submit" class="btn">Save Student Profile</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Placement Staff Academic Verification</h2>
+    <p class="muted">Restricted to <code>STAFF</code> role. Enforces server-side verification check.</p>
+    <form method="POST" class="stack-form">
+      <input type="hidden" name="mode" value="staff_verify">
+      <label for="actor_role">Acting Role</label>
+      <select id="actor_role" name="actor_role">
+        <option value="STAFF">Placement Staff</option>
+        <option value="STUDENT">Student (Test Unauthorized Block)</option>
+      </select>
+      <label for="staff_name">Staff Reviewer Name</label>
+      <input id="staff_name" name="staff_name" placeholder="e.g. Prof. S. Krishnan" required>
+      <label for="cgpa">Verified CGPA</label>
+      <input id="cgpa" name="cgpa" type="number" step="0.01" min="0" max="10" value="{{ student.cgpa }}">
+      <label for="active_backlogs">Verified Backlogs</label>
+      <input id="active_backlogs" name="active_backlogs" type="number" min="0" value="{{ student.active_backlogs }}">
+      <label for="verification_status">Status</label>
+      <select id="verification_status" name="verification_status">
+        <option value="VERIFIED">VERIFIED</option>
+        <option value="REJECTED">REJECTED</option>
+        <option value="PENDING">PENDING</option>
+      </select>
+      <button type="submit" class="btn">Submit Staff Verification</button>
+    </form>
+  </section>
+</div>
+{% else %}
+<section class="panel"><h1>Student Not Found</h1></section>
+{% endif %}
+{% endblock %}

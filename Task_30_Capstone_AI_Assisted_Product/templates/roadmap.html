@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Career Roadmap - Student Career Roadmap Advisor{% endblock %}
+
+{% block content %}
+{% if roadmap %}
+<section class="panel">
+  <div class="roadmap-header">
+    <div>
+      <span class="badge">Rule-Based Guidance</span>
+      <h1>{{ roadmap.pathway_title }}</h1>
+      <p class="meta">Prepared for <strong>{{ roadmap.student_name }}</strong> | {{ roadmap.stream }} | {{ roadmap.percentage }}% | {{ roadmap.budget }}</p>
+    </div>
+    <a class="btn btn-secondary" href="{{ url_for('advisor') }}">Create Another Plan</a>
+  </div>
+
+  <div class="notice-box">
+    <p><strong>Academic Fit Note:</strong> {{ roadmap.eligibility_note }}</p>
+    <p><strong>{{ roadmap.budget_tip }}</strong></p>
+    <p class="disclaimer">{{ roadmap.disclaimer }}</p>
+  </div>
+
+  <div class="two-col">
+    <div class="subcard">
+      <h2>Recommended Degree / Diploma Options</h2>
+      <ul>
+        {% for deg in roadmap.degree_options %}
+        <li>{{ deg }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="subcard">
+      <h2>Entrance Exams &amp; Entry Routes</h2>
+      <ul>
+        {% for exam in roadmap.entrance_exams %}
+        <li>{{ exam }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="subcard">
+    <h2>Step-by-Step Timeline</h2>
+    <ol>
+      {% for step in roadmap.roadmap_steps %}
+      <li>{{ step }}</li>
+      {% endfor %}
+    </ol>
+  </div>
+
+  <div class="two-col">
+    <div class="subcard">
+      <h2>Target Entry-Level Roles</h2>
+      <ul>
+        {% for role in roadmap.target_roles %}
+        <li>{{ role }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="subcard">
+      <h2>Core Skills Checklist (Click to Track)</h2>
+      <ul id="skill-checklist" class="checklist">
+        {% for skill in roadmap.skills %}
+        <li>
+          <label>
+            <input type="checkbox" class="skill-checkbox">
+            <span>{{ skill }}</span>
+          </label>
+        </li>
+        {% endfor %}
+      </ul>
+      <p id="skill-progress" class="meta">0 of {{ roadmap.skills|length }} skills checked</p>
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="panel">
+  <h1>Roadmap Not Found</h1>
+  <p>We could not find a saved roadmap with that ID.</p>
+  <a class="btn btn-primary" href="{{ url_for('advisor') }}">Create New Roadmap</a>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>Import Medicine Batches from CSV</h1>
+  <p>Upload a CSV file or paste rows with headers: <code>store_code,medicine_name,batch_number,expiry_date,quantity,unit_cost_inr,cold_chain_required</code>.</p>
+
+  {% if result %}
+  <div class="summary-box">
+    <p><strong>Inserted:</strong> {{ result.inserted }} | <strong>Duplicates Skipped:</strong> {{ result.duplicates_skipped }}</p>
+    {% if result.errors %}
+    <ul class="err">
+      {% for err in result.errors %}
+      <li>{{ err }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <form method="POST" enctype="multipart/form-data" class="stack-form">
+    <label for="csv_file">Choose CSV File (optional)</label>
+    <input id="csv_file" type="file" name="csv_file" accept=".csv">
+
+    <label for="csv_text">Or Paste CSV Text</label>
+    <textarea id="csv_text" name="csv_text" rows="7" placeholder="store_code,medicine_name,batch_number,expiry_date,quantity,unit_cost_inr,cold_chain_required"></textarea>
+
+    <button type="submit" class="btn">Run Validated Import</button>
+  </form>
+</section>
+{% endblock %}

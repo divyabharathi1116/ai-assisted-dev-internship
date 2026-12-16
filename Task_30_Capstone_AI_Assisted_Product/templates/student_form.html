@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Create Roadmap - Student Career Roadmap Advisor{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h1>Student Career Profile</h1>
+  <p class="subtitle">Complete this short form to generate a personalized rule-based Class 12 roadmap.</p>
+
+  {% if errors %}
+  <div class="alert alert-error" role="alert">
+    <strong>Please fix the following issues:</strong>
+    <ul>
+      {% for error in errors %}
+      <li>{{ error }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <form method="POST" action="{{ url_for('advisor') }}" class="advisor-form" novalidate>
+    <div class="form-group">
+      <label for="student_name">Student Name</label>
+      <input type="text" id="student_name" name="student_name" value="{{ form_values.student_name }}" placeholder="e.g. Ananya Sharma" required maxlength="80">
+    </div>
+
+    <div class="form-group">
+      <label for="stream">Class 12 Stream</label>
+      <select id="stream" name="stream" required>
+        {% for item in streams %}
+        <option value="{{ item }}" {% if form_values.stream == item %}selected{% endif %}>{{ item }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="percentage">Class 12 Percentage (0 to 100)</label>
+      <input type="number" id="percentage" name="percentage" min="0" max="100" step="0.1" value="{{ form_values.percentage }}" placeholder="e.g. 84.5" required>
+    </div>
+
+    <div class="form-group">
+      <label for="interest">Primary Career Interest</label>
+      <select id="interest" name="interest" required>
+        {% for item in interests %}
+        <option value="{{ item }}" {% if form_values.interest == item %}selected{% endif %}>{{ item }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="budget">Education Budget Preference</label>
+      <select id="budget" name="budget" required>
+        {% for item in budgets %}
+        <option value="{{ item }}" {% if form_values.budget == item %}selected{% endif %}>{{ item }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Generate &amp; Save Roadmap</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{
+  "name": "task-31-practical-experiment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency Node.js webhook payload contract test & CI workflow experiment for Task 31.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
