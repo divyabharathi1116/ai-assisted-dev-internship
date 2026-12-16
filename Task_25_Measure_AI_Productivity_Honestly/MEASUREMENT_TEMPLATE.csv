@@ -1,0 +1,3 @@
+version,active_time_minutes,elapsed_time_minutes,interruptions_minutes,defects_found_during_testing,defects_fixed,tests_passed,tests_total,manual_corrections_count,notes
+manual_version,,,,0,0,0,13,,"Pending: Complete manual_version/grade_calculator.py without AI and fill real timings"
+ai_version,,,,"0","0",13,13,,"Verified 13/13 shared_test_cases.json pass; fill human review/prompt time if timed manually"

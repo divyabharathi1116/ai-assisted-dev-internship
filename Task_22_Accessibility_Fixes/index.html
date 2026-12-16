@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessible Student Registration</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to registration form</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Meaningful inline SVG campus emblem with accessible title/alt equivalent -->
+      <svg
+        class="brand-logo"
+        width="44"
+        height="44"
+        viewBox="0 0 44 44"
+        role="img"
+        aria-labelledby="logoTitle"
+      >
+        <title id="logoTitle">Northbridge Student Portal Crest</title>
+        <rect width="44" height="44" rx="10" fill="#1e3a8a" />
+        <path d="M10 18L22 12L34 18L22 24L10 18Z" fill="#ffffff" />
+        <path d="M14 21V29C14 31 18 33 22 33C26 33 30 31 30 29V21" stroke="#bfdbfe" stroke-width="2.2" fill="none" />
+      </svg>
+
+      <div>
+        <h1>Student Course Registration</h1>
+        <p class="subtitle">Register for the upcoming semester using an accessible, keyboard-friendly form.</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="card" aria-labelledby="form-heading">
+      <h2 id="form-heading">Registration Details</h2>
+      <p class="helper-intro">Fields marked with <span aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.</p>
+
+      <!-- Decorative divider illustration intentionally uses empty alt text -->
+      <img
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='4'><rect width='600' height='4' fill='%23dbeafe'/></svg>"
+        alt=""
+        class="decorative-divider"
+      />
+
+      <div id="statusBanner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+      <form id="registrationForm" novalidate>
+        <div class="form-group">
+          <label for="fullName">Full Name *</label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            autocomplete="name"
+            required
+            aria-describedby="fullNameError"
+          />
+          <p id="fullNameError" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="studentEmail">Student Email *</label>
+          <input
+            type="email"
+            id="studentEmail"
+            name="studentEmail"
+            placeholder="student@example.edu"
+            autocomplete="email"
+            required
+            aria-describedby="emailHint studentEmailError"
+          />
+          <p id="emailHint" class="field-hint">Use your university or academic email address.</p>
+          <p id="studentEmailError" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="department">Department *</label>
+          <select id="department" name="department" required aria-describedby="departmentError">
+            <option value="">-- Select a department --</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Physics">Physics</option>
+          </select>
+          <p id="departmentError" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <fieldset class="form-group fieldset-group">
+          <legend>Study Mode *</legend>
+          <div class="radio-row">
+            <label class="radio-label" for="modeFullTime">
+              <input type="radio" id="modeFullTime" name="studyMode" value="Full-Time" checked />
+              Full-Time
+            </label>
+            <label class="radio-label" for="modePartTime">
+              <input type="radio" id="modePartTime" name="studyMode" value="Part-Time" />
+              Part-Time
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="button-row">
+          <button type="submit" class="btn-primary">Submit Registration</button>
+          <button type="reset" id="resetBtn" class="btn-secondary">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="info-heading">
+      <h2 id="info-heading">Need Help?</h2>
+      <h3>Support Hours</h3>
+      <p>Academic registration support is open Monday through Friday, 9:00 AM to 5:00 PM.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

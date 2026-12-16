@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – Student Study Planner{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Add Study Task</h1>
+  <form action="{{ url_for('add_task') }}" method="post" class="stack-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+    <div class="grid-form">
+      <div class="form-group">
+        <label for="title">Task Title *</label>
+        <input type="text" id="title" name="title" placeholder="e.g., Revise SQL Joins" required />
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Subject *</label>
+        <input type="text" id="subject" name="subject" placeholder="e.g., Databases" required />
+      </div>
+
+      <div class="form-group">
+        <label for="priority">Priority</label>
+        <select id="priority" name="priority">
+          {% for level in priorities %}
+            <option value="{{ level }}" {% if level == 'Medium' %}selected{% endif %}>{{ level }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="due_date">Due Date</label>
+        <input type="date" id="due_date" name="due_date" />
+      </div>
+    </div>
+
+    <button type="submit" class="btn-primary">Add Study Task</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>My Study Tasks ({{ tasks|length }})</h2>
+
+  {% if tasks %}
+    <ul class="task-list">
+      {% for task in tasks %}
+        <li class="task-item {% if task.completed %}is-completed{% endif %}">
+          <div class="task-main">
+            <div class="task-header">
+              <strong>{{ task.title }}</strong>
+              <span class="badge subject-badge">{{ task.subject }}</span>
+              <span class="badge priority-{{ task.priority|lower }}">{{ task.priority }}</span>
+              <span class="badge">{{ "Completed" if task.completed else "Pending" }}</span>
+            </div>
+            <p class="muted small">Due: {{ task.due_date if task.due_date else "No due date" }}</p>
+          </div>
+
+          <div class="task-controls">
+            <form action="{{ url_for('toggle_task', task_id=task.id) }}" method="post" class="inline-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button type="submit" class="btn-secondary">
+                {{ "Mark Pending" if task.completed else "Mark Completed" }}
+              </button>
+            </form>
+
+            <form action="{{ url_for('remove_task', task_id=task.id) }}" method="post" class="inline-form js-delete-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button type="submit" class="btn-danger">Delete</button>
+            </form>
+          </div>
+
+          <details class="edit-panel">
+            <summary>Edit Task</summary>
+            <form action="{{ url_for('edit_task', task_id=task.id) }}" method="post" class="edit-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <input type="text" name="title" value="{{ task.title }}" required aria-label="Task title" />
+              <input type="text" name="subject" value="{{ task.subject }}" required aria-label="Subject" />
+              <select name="priority" aria-label="Priority">
+                {% for level in priorities %}
+                  <option value="{{ level }}" {% if task.priority == level %}selected{% endif %}>{{ level }}</option>
+                {% endfor %}
+              </select>
+              <input type="date" name="due_date" value="{{ task.due_date }}" aria-label="Due date" />
+              <label class="checkbox-label">
+                <input type="checkbox" name="completed" {% if task.completed %}checked{% endif %} />
+                Completed
+              </label>
+              <button type="submit" class="btn-primary">Save Changes</button>
+            </form>
+          </details>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No study tasks yet. Add your first study task above!</p>
+  {% endif %}
+</section>
+{% endblock %}

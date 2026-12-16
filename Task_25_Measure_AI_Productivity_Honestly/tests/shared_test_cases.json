@@ -1,0 +1,15 @@
+[
+  { "name": "Valid marks", "marks": [80, 90, 100], "expect_error": false, "expected": { "total": 270.0, "average": 90.0, "grade": "A" } },
+  { "name": "Zero marks", "marks": [0, 0, 0], "expect_error": false, "expected": { "total": 0.0, "average": 0.0, "grade": "Fail" } },
+  { "name": "Maximum marks", "marks": [100, 100, 100], "expect_error": false, "expected": { "total": 300.0, "average": 100.0, "grade": "A" } },
+  { "name": "Decimal marks", "marks": [80.5, 90.5, 85], "expect_error": false, "expected": { "total": 256.0, "average": 85.33, "grade": "B" } },
+  { "name": "Grade boundary 49.99 (Fail)", "marks": [49.99], "expect_error": false, "expected": { "total": 49.99, "average": 49.99, "grade": "Fail" } },
+  { "name": "Grade boundary 50.0 (D)", "marks": [50.0], "expect_error": false, "expected": { "total": 50.0, "average": 50.0, "grade": "D" } },
+  { "name": "Grade boundary 60.0 (C)", "marks": [60.0], "expect_error": false, "expected": { "total": 60.0, "average": 60.0, "grade": "C" } },
+  { "name": "Grade boundary 75.0 (B)", "marks": [75.0], "expect_error": false, "expected": { "total": 75.0, "average": 75.0, "grade": "B" } },
+  { "name": "Grade boundary 90.0 (A)", "marks": [90.0], "expect_error": false, "expected": { "total": 90.0, "average": 90.0, "grade": "A" } },
+  { "name": "Empty input", "marks": [], "expect_error": true },
+  { "name": "Negative mark", "marks": [80, -5, 90], "expect_error": true },
+  { "name": "Mark above maximum", "marks": [80, 105, 90], "expect_error": true },
+  { "name": "Non-numeric input", "marks": ["abc", 90], "expect_error": true }
+]
